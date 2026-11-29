@@ -32,7 +32,7 @@ private lemma cast_quotient (x p r : ℕ) (hp : Odd p) :
     ∑ i ∈ Finset.range p, (((-(x : ℤ)) ^ i : ℤ) : ZMod r) at he'
   simpa only [Int.cast_natCast, Int.cast_pow, Int.cast_neg] using he'
 
-private lemma recur_power (x : ZMod r) (p j K : ℕ) (hp : p.Prime)
+private lemma recur_power {r : ℕ} (x : ZMod r) (p j K : ℕ) (hp : p.Prime)
     (hc : p.Coprime (orderOf (x ^ (p ^ j)))) :
     ∃ k ≥ K, x ^ (p ^ k) = x ^ (p ^ j) := by
   let y := x ^ (p ^ j)
