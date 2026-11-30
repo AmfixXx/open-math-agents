@@ -146,8 +146,10 @@ theorem main : H1 → H2 → OMA.R_Erdos19_erdos_19_R1_H2_R1_H2_R1_H1_R1_H1_R1.H
     h1 n r K hr gap witness size linear tri hbig
   obtain ⟨d,hdn,hdb,hdU,hB,hTail⟩ :=
     h2 n r K hr gap witness size linear tri hbig
-  obtain ⟨T,hTK,hTcard⟩ := witness
-  have hTle : T.card ≤ n := by simpa using Finset.card_le_univ T
+  have hrle : r ≤ n := by
+    obtain ⟨T, hTK, hTcard⟩ := witness
+    rw [← hTcard]
+    simpa using Finset.card_le_univ T
   have hnpos : 0 < (n : ℤ) := by omega
   have hrI : (3 : ℤ) ≤ (r : ℤ) := by exact_mod_cast hr
   have hR : 0 ≤ (r : ℤ)*((r : ℤ)-1) := mul_nonneg (by omega) (by omega)
@@ -155,7 +157,7 @@ theorem main : H1 → H2 → OMA.R_Erdos19_erdos_19_R1_H2_R1_H2_R1_H1_R1_H1_R1.H
   · have hsum : (n : ℤ) ≤ (r : ℤ)*((r : ℤ)-1)+((r : ℤ)+z)*((r : ℤ)+z-1) := by
       rw [hn_eq]
       exact certLarge (r : ℤ) t q u z (by exact_mod_cast hr5) ht hq hu hz huq hcut
-    exact certNotA _ _ _ hnpos hR hsum hA
+    exact certNotA _ _ _ hnpos hR hsum (by simpa only [mul_assoc] using hA)
   by_cases hr3 : r = 3
   · subst r
     by_cases hn72 : 72 ≤ n
@@ -167,14 +169,14 @@ theorem main : H1 → H2 → OMA.R_Erdos19_erdos_19_R1_H2_R1_H2_R1_H1_R1_H1_R1.H
       exact certFiniteThree ⟨n,hnlt⟩ ⟨d,hdlt⟩ gap hdb hdU hA hB
   · have hr4 : r = 4 := by omega
     subst r
-    have huq' : 2*u ≤ q := by simpa using huq
-    have hn_eq' : (n : ℤ) = 28+4*t+3*q := by simpa using hn_eq
+    have huq' : 2*u ≤ q := by nlinarith only [huq]
+    have hn_eq' : (n : ℤ) = 28+4*t+3*q := by nlinarith only [hn_eq]
     by_cases hz5 : 5 ≤ z
     · have hs : (n : ℤ) ≤ (4 : ℤ)*3+(4+z)*(4+z-1) := by
         rw [hn_eq']
         have hh := certFourLarge t q u z ht hz5 huq' hcut
         nlinarith only [hh]
-      exact certNotA _ _ _ hnpos hR hs hA
+      exact certNotA _ _ _ hnpos hR hs (by simpa only [mul_assoc] using hA)
     · have hnle : (n : ℤ) ≤ 70 := by
         rw [hn_eq']
         exact certFourSmall t q u z ht (by omega) huq' hcut
